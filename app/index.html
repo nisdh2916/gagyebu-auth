@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>가계부</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- 로그인 -->
+<main id="login" class="center" hidden>
+  <form id="loginForm" class="card">
+    <h1>가계부</h1>
+    <p class="muted">폰 앱과 같은 계정으로 로그인하세요. 폰에서 "실시간 동기화"를 켜야 내역이 보여요.</p>
+    <label for="email">이메일</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">비밀번호</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit" class="primary">로그인</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </form>
+</main>
+
+<!-- 가계부 -->
+<div id="shell" hidden>
+  <header class="top">
+    <nav class="tabs" role="tablist">
+      <button data-tab="ledger" class="tab on" role="tab">내역</button>
+      <button data-tab="assets" class="tab" role="tab">자산</button>
+    </nav>
+    <span id="live" class="live" title="실시간 연결 상태">연결 중</span>
+    <button id="logout" class="ghost small">로그아웃</button>
+  </header>
+
+  <section id="ledger" class="page">
+    <div class="month">
+      <button id="prev" class="ghost" aria-label="이전 달">‹</button>
+      <h2 id="monthLabel"></h2>
+      <button id="next" class="ghost" aria-label="다음 달">›</button>
+      <span class="grow"></span>
+      <button id="add" class="primary">+ 내역</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="entries"></div>
+  </section>
+
+  <section id="assets" class="page" hidden>
+    <div id="netWorth" class="summary"></div>
+    <div id="assetList"></div>
+  </section>
+</div>
+
+<!-- 입력·수정 -->
+<dialog id="editor">
+  <form id="entryForm" method="dialog">
+    <h3 id="editorTitle">내역 입력</h3>
+    <div class="types">
+      <label><input type="radio" name="type" value="EXPENSE" checked> 지출</label>
+      <label><input type="radio" name="type" value="INCOME"> 수입</label>
+      <label><input type="radio" name="type" value="TRANSFER"> 이체</label>
+    </div>
+    <div class="grid">
+      <label>날짜<input id="fDate" type="date" required></label>
+      <label>시각<input id="fTime" type="time"></label>
+      <label class="span">금액<input id="fAmount" inputmode="numeric" placeholder="0" required></label>
+      <label id="rowFrom">출금 자산<select id="fFrom"></select></label>
+      <label id="rowTo">입금 자산<select id="fTo"></select></label>
+      <label id="rowReceived" class="span">받는 금액 <small class="muted">(할인 구매·환전일 때만)</small><input id="fReceived" inputmode="numeric" placeholder="비우면 금액과 같음"></label>
+      <label id="rowCategory" class="span">분류<select id="fCategory"></select></label>
+      <label class="span">내용<input id="fTitle" placeholder="이마트, 학식 …"></label>
+      <label class="span">메모<input id="fMemo" placeholder="선택"></label>
+    </div>
+    <p id="formError" class="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="delete" class="danger ghost">삭제</button>
+      <span class="grow"></span>
+      <button type="button" id="cancel" class="ghost">취소</button>
+      <button type="submit" class="primary">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js"></script>
+<script src="ledger.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
