@@ -59,7 +59,8 @@
   async function loadAll() {
     const PAGE = 1000
     for (let from = 0; ; from += PAGE) {
-      const { data, error } = await sb.from('record').select('kind,key,data,deleted').range(from, from + PAGE - 1)
+      const { data, error } = await sb.from('record').select('kind,key,data,deleted')
+        .order('kind').order('key').range(from, from + PAGE - 1) // 정렬이 없으면 페이지끼리 줄이 겹치거나 빠질 수 있다
       if (error) { alert('불러오기 실패: ' + error.message); return }
       data.forEach(put)
       if (data.length < PAGE) return
