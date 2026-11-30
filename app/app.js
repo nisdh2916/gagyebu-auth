@@ -35,7 +35,8 @@
     if (error) { $('loginError').textContent = '로그인 실패: ' + error.message; return }
     start()
   })
-  $('logout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload() })
+  // 이 브라우저만 로그아웃한다. 기본값(global)은 폰 앱의 동기화 로그인까지 끊는다.
+  $('logout').addEventListener('click', async () => { await sb.auth.signOut({ scope: 'local' }); location.reload() })
 
   const { data: { session } } = await sb.auth.getSession()
   if (session) start()
