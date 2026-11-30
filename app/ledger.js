@@ -76,7 +76,8 @@
       else if (d.fromAssetId === d.toAssetId) errors.push('출금과 입금 자산이 같아요')
     }
     // 페이·상품권에서 나간 지출은 키워드 검사를 하지 않는다(땡겨요 상품권으로 땡겨요 배달 = 진짜 지출).
-    const from = (assets || []).find((a) => a.id === d.fromAssetId)
+    // assets는 id→자산 Map(화면) 또는 배열(테스트) 둘 다 받는다.
+    const from = assets instanceof Map ? assets.get(d.fromAssetId) : (assets || []).find((a) => a.id === d.fromAssetId)
     const fromWallet = from && (from.kind === 'PAY' || from.kind === 'VOUCHER')
     if (d.type === 'EXPENSE' && !fromWallet) {
       const text = `${d.title || ''} ${d.memo || ''}`
