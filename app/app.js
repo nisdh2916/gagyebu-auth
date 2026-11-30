@@ -135,7 +135,7 @@
     const row = el('div', 'row')
     const main = el('div', 'main')
     const title = el('div', 'title', e.title || categoryLabel(cats, e.categoryId) || (e.type === 'TRANSFER' ? '이체' : '내용 없음'))
-    if (L.isUnknown(e)) title.append(el('span', 'unknown', '미상'))
+    if (L.isUnknown(e)) title.append(el('span', 'unknown', '미분류'))
     let sub
     if (e.type === 'TRANSFER') sub = `${name(e.fromAssetId)} → ${name(e.toAssetId)}` + (e.toAmount != null ? ` (받음 ${L.money(e.toAmount)})` : '')
     else if (e.type === 'ADJUSTMENT') sub = `잔액 조정 · ${name(e.fromAssetId ?? e.toAssetId)}`

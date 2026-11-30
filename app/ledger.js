@@ -57,9 +57,9 @@
     return 'MOVE'
   }
 
-  /** 미상 지출: 분류가 없거나 내용·메모가 모두 빈 지출 */
+  /** 미분류: 분류를 고르지 않은 수입·지출(폰의 UnknownRule). 내용은 비어도 된다. */
   function isUnknown(e) {
-    return e.type === 'EXPENSE' && (e.categoryId == null || (!e.title && !e.memo))
+    return (e.type === 'EXPENSE' || e.type === 'INCOME') && e.categoryId == null
   }
 
   /**
@@ -75,7 +75,10 @@
       if (d.fromAssetId == null || d.toAssetId == null) errors.push('출금·입금 자산을 모두 골라 주세요')
       else if (d.fromAssetId === d.toAssetId) errors.push('출금과 입금 자산이 같아요')
     }
-    if (d.type === 'EXPENSE') {
+    // 페이·상품권에서 나간 지출은 키워드 검사를 하지 않는다(땡겨요 상품권으로 땡겨요 배달 = 진짜 지출).
+    const from = (assets || []).find((a) => a.id === d.fromAssetId)
+    const fromWallet = from && (from.kind === 'PAY' || from.kind === 'VOUCHER')
+    if (d.type === 'EXPENSE' && !fromWallet) {
       const text = `${d.title || ''} ${d.memo || ''}`
       const rule = (transferRules || []).find((r) => r.keyword && text.includes(r.keyword))
       if (rule) errors.push(`'${rule.keyword}'은(는) 지출이 아니라 이체로 기록해요`)
